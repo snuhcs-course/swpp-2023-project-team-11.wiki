@@ -71,4 +71,5 @@
 
 <img width="668" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-11/assets/83792264/73ef4a39-6a5b-483f-a79f-e50c4baf38d2">
 <img width="755" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-11/assets/83792264/186bd9dd-af21-4663-a3d3-901b59933e21">
-<img width="684" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-11/assets/83792264/55712338-7bde-4380-a02c-74bbf3109843">
+<img width="684" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-11/assets/83792264/7f8cc3a4-34b3-45fb-b309-6c5172a573ba">
+
