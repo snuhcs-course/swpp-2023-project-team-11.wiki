@@ -68,3 +68,7 @@
 # UI Requirements 
 추후 아래 링크 내 사진 임베딩 예정
 [참고 피그마](https://www.figma.com/file/ju9P5WfB4WXc6vDF3dcycz/SNEK-wireframe?type=design&node-id=0-1&mode=design&t=JX86SBdvQJgiwn4k-0)
+
+<img width="668" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-11/assets/83792264/73ef4a39-6a5b-483f-a79f-e50c4baf38d2">
+<img width="755" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-11/assets/83792264/186bd9dd-af21-4663-a3d3-901b59933e21">
+<img width="684" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-11/assets/83792264/55712338-7bde-4380-a02c-74bbf3109843">
