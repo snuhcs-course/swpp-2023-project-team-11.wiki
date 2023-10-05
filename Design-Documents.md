@@ -11,8 +11,6 @@
 ### External Api ( ex. 외부 API)
 
 ### Backend External Library
-* 백엔드 프레임워크로 FastAPI 사용
-![](https://fastapi.tiangolo.com/)
 ### Frontend External Library
 * 상태관리, 라우팅 관리 모두 get_x 사용 
 > <img width="796" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-11/assets/83792264/0e84803a-d08a-47b1-836a-333d2ca0f34a">
