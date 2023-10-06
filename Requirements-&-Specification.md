@@ -9,6 +9,11 @@
 - Foreign(or exchange) students in SNU who wants to participate in language exchange sessions
 
 # Competitive Landscape
+  Compared to existing language exchange apps(Speaky, Tandem, HelloTalk), SNEK's biggest strength lies in the fact that it offers feedback & activity suggestions in real-time as the users are chatting. While many of the existing apps use chatting as their primary mode of hosting exchange sessions as well, they do not offer additional services that promotes user engagement during the chats. Their services end in merely translating the sentences, or performing simple grammar checks. SNEK on the other hand, suggests topics to discuss, tips, activities to do, etc. 
+  Additionally, SNEK users can only interact with other SNEK users of the same university. This is to ensure the users' identity, thus relieving users from the anxiety of meeting a complete stranger. Since users are limited to those from the same uni, we can also encourage off-line meet-ups as well, a feature that other apps cannot offer. 
+
+<img width="800" alt="Comparison image" src = "https://github.com/snuhcs-course/swpp-2023-project-team-11/blob/2da2382bbfbbfb75df6957a85813dd6824caf50f/docs/comparison.png">
+
 
 # Functional Requirements
 ## Use Cases
