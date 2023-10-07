@@ -3,6 +3,10 @@
 # System Design
 ## System Architecture
 
+<img width="1000" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-11/blob/1d9ac2b4d76c999db0222e230858cc2701e11371/docs/Design_Document_architecture.png">
+
+The specifics of implementing ML features are yet to be determined. 
+
 ## Class Diagram
 
 ## Implementation Details
