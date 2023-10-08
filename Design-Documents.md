@@ -10,6 +10,7 @@ The specifics of implementing ML features are yet to be determined.
 ## Class Diagram
 ### Front
 아직, ERD 나 도메인 모델 구조가 확정이 아니라서, 추상적인 형태로 어떤 엔티티가 존재하는가에 대한 것만 파악할 수 있는 수준으로 다이어그램을 그렸습니다. 
+
 ![Frontend-Class-Diagram](https://github.com/snuhcs-course/swpp-2023-project-team-11/assets/83792264/78ad6565-0ca2-48f9-adef-e65ce06fa8d7)
 
 ### Backend
