@@ -19,7 +19,7 @@ The specifics of implementing ML features are yet to be determined.
 ### 내부 API (Backend <-> Frontend)
 추후 OAS를 업로드 예정입니다.
 
-<<REST API>>
+#### REST API
 * Request Verification: 이메일 인증 코드 요청
 * Verify Email: 이메일 인증 (회원가입 첫 단계)
 * Create User: 유저 계정 생성 (회원가입 마지막 단계)
@@ -29,7 +29,7 @@ The specifics of implementing ML features are yet to be determined.
 * Get Chattings: 채팅 목록 불러오기
 * Get Texts: 채팅내역 불러오기
 
-<<WebSocket API>>
+#### WebSocket API
 * Send Message: 메세지 송신
 * Receive Message: 메세지 수신
 * Receive Intimacy: 변경된 친밀도 값 수신
@@ -40,7 +40,7 @@ We do not provide any external APIs.
 
 ### Backend External Library
 * Use FastAPI as a Backend Framework
-* Use PyTorch as an ML Framework
+* ML Framework: TBD
 
 ### Frontend External Library
 * 상태관리, 라우팅 관리 모두 get_x 사용 
