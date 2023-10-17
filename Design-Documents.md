@@ -56,3 +56,6 @@ We do not provide any external APIs.
 우리가 설계한 알고리즘이 유저간 친밀도를 얼마나 잘 반영하는지 테스트하기 위해서 GPT4를 이용할 예정입니다.
 예시 대화내역을 GPT4에게 보여주고 GPT4가 알려주는 친밀도 점수와 우리의 친밀도 점수를 비교할 예정입니다.
 
+## Class Diagram
+### Backend(revised)
+![Backend-Class-Diagram](https://github.com/snuhcs-course/swpp-2023-project-team-11/assets/100170301/39bc93f1-17df-4399-8a40-1418fa67f64c)
