@@ -71,3 +71,70 @@ We do not provide any external APIs.
 ```json
 {"openapi":"3.1.0","info":{"title":"FastAPI","version":"0.1.0"},"paths":{"/auth/sign_in":{"post":{"tags":["auth"],"summary":"Create Session","operationId":"create_session_auth_sign_in_post","requestBody":{"content":{"application/x-www-form-urlencoded":{"schema":{"$ref":"#/components/schemas/Body_create_session_auth_sign_in_post"}}},"required":true},"responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{"$ref":"#/components/schemas/SessionResponse"}}}},"422":{"description":"Validation Error","content":{"application/json":{"schema":{"$ref":"#/components/schemas/HTTPValidationError"}}}}}}},"/auth/sign_out":{"delete":{"tags":["auth"],"summary":"Delete Session","operationId":"delete_session_auth_sign_out_delete","responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{}}}}},"security":[{"OAuth2PasswordBearer":[]}]}},"/user/email/code":{"post":{"tags":["user"],"summary":"Create Verification Code","operationId":"create_verification_code_user_email_code_post","requestBody":{"content":{"application/json":{"schema":{"$ref":"#/components/schemas/EmailRequest"}}},"required":true},"responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{}}}},"422":{"description":"Validation Error","content":{"application/json":{"schema":{"$ref":"#/components/schemas/HTTPValidationError"}}}}}}},"/user/email/verify":{"post":{"tags":["user"],"summary":"Create Email Verification","operationId":"create_email_verification_user_email_verify_post","requestBody":{"content":{"application/json":{"schema":{"$ref":"#/components/schemas/VerificationRequest"}}},"required":true},"responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{"$ref":"#/components/schemas/VerificationResponse"}}}},"422":{"description":"Validation Error","content":{"application/json":{"schema":{"$ref":"#/components/schemas/HTTPValidationError"}}}}}}},"/user/sign_up":{"post":{"tags":["user"],"summary":"Create User","operationId":"create_user_user_sign_up_post","requestBody":{"content":{"application/json":{"schema":{"$ref":"#/components/schemas/CreateUserRequest"}}},"required":true},"responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{"$ref":"#/components/schemas/SessionResponse"}}}},"422":{"description":"Validation Error","content":{"application/json":{"schema":{"$ref":"#/components/schemas/HTTPValidationError"}}}}}}},"/user/me":{"get":{"tags":["user"],"summary":"Get Me","operationId":"get_me_user_me_get","responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{"$ref":"#/components/schemas/UserResponse"}}}}},"security":[{"OAuth2PasswordBearer":[]}]}},"/user/all":{"get":{"tags":["user"],"summary":"Get All Users","operationId":"get_all_users_user_all_get","responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{"items":{"$ref":"#/components/schemas/UserResponse"},"type":"array","title":"Response Get All Users User All Get"}}}}},"security":[{"OAuth2PasswordBearer":[]}]}}},"components":{"schemas":{"Body_create_session_auth_sign_in_post":{"properties":{"grant_type":{"anyOf":[{"type":"string","pattern":"password"},{"type":"null"}],"title":"Grant Type"},"username":{"type":"string","title":"Username"},"password":{"type":"string","title":"Password"},"scope":{"type":"string","title":"Scope","default":""},"client_id":{"anyOf":[{"type":"string"},{"type":"null"}],"title":"Client Id"},"client_secret":{"anyOf":[{"type":"string"},{"type":"null"}],"title":"Client Secret"}},"type":"object","required":["username","password"],"title":"Body_create_session_auth_sign_in_post"},"CreateUserRequest":{"properties":{"email":{"type":"string","format":"email","title":"Email"},"token":{"type":"string","title":"Token"},"password":{"type":"string","title":"Password"},"profile":{"$ref":"#/components/schemas/ProfileData"},"main_language":{"type":"string","title":"Main Language"},"languages":{"items":{"type":"string"},"type":"array","title":"Languages"}},"type":"object","required":["email","token","password","profile","main_language","languages"],"title":"CreateUserRequest"},"EmailRequest":{"properties":{"email":{"type":"string","format":"email","title":"Email"}},"type":"object","required":["email"],"title":"EmailRequest"},"HTTPValidationError":{"properties":{"detail":{"items":{"$ref":"#/components/schemas/ValidationError"},"type":"array","title":"Detail"}},"type":"object","title":"HTTPValidationError"},"ProfileData":{"properties":{"name":{"type":"string","title":"Name"},"birth":{"type":"string","format":"date","title":"Birth"},"sex":{"type":"string","title":"Sex"},"major":{"type":"string","title":"Major"},"admission_year":{"type":"integer","title":"Admission Year"},"about_me":{"anyOf":[{"type":"string"},{"type":"null"}],"title":"About Me"},"mbti":{"anyOf":[{"type":"string"},{"type":"null"}],"title":"Mbti"},"nation_code":{"type":"integer","title":"Nation Code"},"foods":{"items":{"type":"string"},"type":"array","title":"Foods"},"movies":{"items":{"type":"string"},"type":"array","title":"Movies"},"hobbies":{"items":{"type":"string"},"type":"array","title":"Hobbies"},"locations":{"items":{"type":"string"},"type":"array","title":"Locations"}},"type":"object","required":["name","birth","sex","major","admission_year","about_me","mbti","nation_code","foods","movies","hobbies","locations"],"title":"ProfileData"},"SessionResponse":{"properties":{"access_token":{"type":"string","title":"Access Token"},"token_type":{"type":"string","title":"Token Type"}},"type":"object","required":["access_token","token_type"],"title":"SessionResponse"},"UserResponse":{"properties":{"name":{"type":"string","title":"Name"},"email":{"type":"string","format":"email","title":"Email"},"profile":{"$ref":"#/components/schemas/ProfileData"},"type":{"type":"string","title":"Type"},"main_language":{"type":"string","title":"Main Language"},"languages":{"items":{"type":"string"},"type":"array","title":"Languages"}},"type":"object","required":["name","email","profile","type","main_language","languages"],"title":"UserResponse"},"ValidationError":{"properties":{"loc":{"items":{"anyOf":[{"type":"string"},{"type":"integer"}]},"type":"array","title":"Location"},"msg":{"type":"string","title":"Message"},"type":{"type":"string","title":"Error Type"}},"type":"object","required":["loc","msg","type"],"title":"ValidationError"},"VerificationRequest":{"properties":{"email":{"type":"string","format":"email","title":"Email"},"code":{"type":"integer","title":"Code"}},"type":"object","required":["email","code"],"title":"VerificationRequest"},"VerificationResponse":{"properties":{"token":{"type":"string","title":"Token"}},"type":"object","required":["token"],"title":"VerificationResponse"}},"securitySchemes":{"OAuth2PasswordBearer":{"type":"oauth2","flows":{"password":{"scopes":{},"tokenUrl":"/auth/sign_in"}}}}}}
 ```
+
+# Iteration 3 - Updates
+
+## WebSocket API
+
+### Protocol Definition
+
+* Session 당 Connection 1개
+  * 최초 Connection 생성 시 session key를 통한 인증
+
+### Message 
+
+- Initial Message (Authentication, C -> S)
+
+    ```json
+    {
+        "type": "system",
+        "body": {
+            "session_key": <Session key>
+        }
+    }
+    ```
+
+- System Message (S -> C)
+
+    ```json
+    {
+        "type": "system",
+        "body": {
+            "msg": "invalid chatting"
+        }
+    }
+    {
+        "type": "system",
+        "body": {
+            "msg": "authentication succeeded"
+        }
+    }
+    ```
+
+- Send Message (C -> S)
+
+    ```json
+    {
+        "type": "message",
+        "body": {
+            "chatting_id": <Chatting ID>,
+            "msg": <Message>
+        }
+    }
+    ```
+
+- Receive Message (S -> C)
+
+    ```json
+    {
+        "type": "message",
+        "body": {
+            "seq_id": <Sequence ID>,
+            "chatting_id": <Chatting ID>,
+            "sender": <User name>,
+            "email": <User email>,
+            "msg": <Message>,
+            "timestamp": <Timestamp>
+        }
+    }
+    ```
