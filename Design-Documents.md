@@ -1,9 +1,12 @@
 ### Document Revision History
+* system architecture diagram 수정
 
 # System Design
 ## System Architecture
 
-![Design_Document_architecture](https://github.com/snuhcs-course/swpp-2023-project-team-11/assets/83792264/26d40609-b62d-4a53-8a01-f6b1345c3287)
+![Design_Document_architecture](https://github.com/snuhcs-course/swpp-2023-project-team-11/blob/56e339f5c9bb779250e7759e6f3b3501a2cff57b/assets/system_architecture.png)
+
+
 
 
 The specifics of implementing ML features are yet to be determined. 
