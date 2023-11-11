@@ -156,6 +156,8 @@ We do not provide any external APIs.
 |400|{email} is not a valid email|createToken시 SNU email이 아닌 경우|
 |400|invalid email code|createVerification시 email 인증 코드 틀림|
 |400|{email} is already in use|createVerification, createUser시 이미 해당 이메일로 회원가입한 유저가 존재|
+|400|invalid email token|createUser시 email 인증 토큰 틀림|
+|400|invalid food/movie/hobby/location/language(s)|createUser, updateUserTag시 존재하지 않는 음식/영화/취미/장소/언어|
 |500|internal server error|서버 에러|
 |502|translation|파파고 API 에러|
 |502|sentiment|클로바 API 에러|
