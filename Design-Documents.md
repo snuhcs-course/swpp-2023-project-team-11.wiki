@@ -161,3 +161,12 @@ We do not provide any external APIs.
 |500|internal server error|서버 에러|
 |502|translation|파파고 API 에러|
 |502|sentiment|클로바 API 에러|
+
+
+##Roadmap reference
+
+###Message Length
+Erin Walsh, Jay K Brinker. Short and Sweet? Length and Informative Content of Open-Ended Responses Using SMS as a Research Mode. Journal of Computer Mediated Communication:{publisher},2016
+
+Avi Rosenfeld, Sigel Sina, David Warne. WhatsApp Usage Patterns and Prediction Models, Figure 6. 
+
