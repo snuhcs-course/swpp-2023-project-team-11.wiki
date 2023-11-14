@@ -162,9 +162,9 @@ We do not provide any external APIs.
 |502|translation|파파고 API 에러|
 |502|sentiment|클로바 API 에러|
 
-##Roadmap reference
+## Roadmap reference
 
-###Message Length
+### Message Length
 
 Erin Walsh, Jay K Brinker. Short and Sweet? Length and Informative Content of Open-Ended Responses Using SMS as a Research Mode. Journal of Computer Mediated Communication:{publisher},2016
 
