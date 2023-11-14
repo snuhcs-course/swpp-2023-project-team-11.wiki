@@ -198,7 +198,7 @@ We do not provide any external APIs.
 우리나라 연인 65,575명의 카카오톡 대화 내역을 분석한 결과, 연애 기간에 관계 없이 메시지 1개의 평균 길이는 20자 내외였다. 자신의 일상을 공유하고 표현하는 연인 사이와 유사하게, 언어교환을 하는 사용자들도 보다 완결된 문장으로 대화에 참여할 가능성이 높다는 점에서 텍스트의 길이를 새로운 지표로 사용하게 되었다.
 
 ### Reference
-- 김기웅, 애인이 이렇게 카톡하면 꼭 한 번 따져보세요(https://scienceoflove.co.kr/%EC%97%B0%EC%95%A0/%EC%B9%B4%ED%86%A1%EC%9C%BC%EB%A1%9C-%EB%B3%B4%EB%8A%94-%EC%97%B0%EC%95%A0/%EC%95%A0%EC%9D%B8%EC%9D%B4-%EC%9D%B4%EB%A0%87%EA%B2%8C-%EC%B9%B4%ED%86%A1%ED%95%98%EB%A9%B4-%EA%BC%AD-%ED%95%9C-%EB%B2%88-%EB%94%B0%EC%A0%B8%EB%B3%B4%EC%84%B8%EC%9A%94/)
+- [김기웅, 애인이 이렇게 카톡하면 꼭 한 번 따져보세요](https://scienceoflove.co.kr/%EC%97%B0%EC%95%A0/%EC%B9%B4%ED%86%A1%EC%9C%BC%EB%A1%9C-%EB%B3%B4%EB%8A%94-%EC%97%B0%EC%95%A0/%EC%95%A0%EC%9D%B8%EC%9D%B4-%EC%9D%B4%EB%A0%87%EA%B2%8C-%EC%B9%B4%ED%86%A1%ED%95%98%EB%A9%B4-%EA%BC%AD-%ED%95%9C-%EB%B2%88-%EB%94%B0%EC%A0%B8%EB%B3%B4%EC%84%B8%EC%9A%94/)
 - 이정이, 2010, Role of Dyadic Language Proficiency: Qualitative Analysis of Korean Language Learners’ Conversations with Their Conversation Partners
 - 정민주, 2007, 첫 대면에서의 화제 선택과 대화 전개에 관한 연구-남녀 대학생을 중심으로
 - Abigail See, 2019, What makes a good conversation? How controllable attributes affect human judgments
