@@ -165,6 +165,7 @@ We do not provide any external APIs.
 ##Roadmap reference
 
 ###Message Length
+
 Erin Walsh, Jay K Brinker. Short and Sweet? Length and Informative Content of Open-Ended Responses Using SMS as a Research Mode. Journal of Computer Mediated Communication:{publisher},2016
 
 Avi Rosenfeld, Sigel Sina, David Warne. WhatsApp Usage Patterns and Prediction Models, Figure 6. 
