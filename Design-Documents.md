@@ -162,7 +162,6 @@ We do not provide any external APIs.
 |502|translation|파파고 API 에러|
 |502|sentiment|클로바 API 에러|
 
-
 ##Roadmap reference
 
 ###Message Length
