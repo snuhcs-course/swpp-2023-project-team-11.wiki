@@ -205,11 +205,6 @@ Frequency와 Balance는 대화가 원활히 이루어지고 있는지를 판단�
 - Abigail See, 2019, What makes a good conversation? How controllable attributes affect human judgments
 - Emma M. Templeton, 2023, What Makes Conversation Good? How Responsivity, Topics, and Insider Language Predict Feelings of Connection
 - Reardon, K.K, 1987, Interpersonal communication: where minds meet
-
-
-### Message Length
-
-Erin Walsh, Jay K Brinker. Short and Sweet? Length and Informative Content of Open-Ended Responses Using SMS as a Research Mode. Journal of Computer Mediated Communication:{publisher},2016
-
-Avi Rosenfeld, Sigel Sina, David Warne. WhatsApp Usage Patterns and Prediction Models, Figure 6. 
+- Erin Walsh, Jay K Brinker. Short and Sweet? Length and Informative Content of Open-Ended Responses Using SMS as a Research Mode. Journal of Computer Mediated Communication:{publisher},2016
+- Avi Rosenfeld, Sigel Sina, David Warne. WhatsApp Usage Patterns and Prediction Models, Figure 6. 
 
