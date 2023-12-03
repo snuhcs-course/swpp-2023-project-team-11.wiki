@@ -16,7 +16,7 @@
 
 ### Backend
 ![Backend-Class-Diagram](https://github.com/snuhcs-course/swpp-2023-project-team-11/assets/11360982/8ced7df4-975e-40ef-a223-d08c803c7b54)
-<img width="878" alt="Backend Class diagram1" src="https://github.com/snuhcs-course/swpp-2023-project-team-11/assets/75728717/699c4bd8-027b-42cc-8773-983e06e51c5e">
+<img width="881" alt="Backend Class diagram1" src="https://github.com/snuhcs-course/swpp-2023-project-team-11/assets/75728717/6573a389-4852-45b5-b427-e72d28b8c3c2">
 <img width="690" alt="Backend Class Diagram2" src="https://github.com/snuhcs-course/swpp-2023-project-team-11/assets/75728717/6180748c-a5bc-47f2-9688-9db0848de380">
 <img width="270" alt="Backend Class Diagram 3" src="https://github.com/snuhcs-course/swpp-2023-project-team-11/assets/75728717/425f1325-9395-469b-93b3-dd3744752edf">
 
