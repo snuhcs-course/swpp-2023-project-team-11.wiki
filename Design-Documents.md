@@ -211,3 +211,8 @@ Frequency와 Balance는 대화가 원활히 이루어지고 있는지를 판단�
 - Erin Walsh, Jay K Brinker. Short and Sweet? Length and Informative Content of Open-Ended Responses Using SMS as a Research Mode. Journal of Computer Mediated Communication:{publisher},2016
 - Avi Rosenfeld, Sigel Sina, David Warne. WhatsApp Usage Patterns and Prediction Models, Figure 6. 
 
+# Iteration 5 - updates
+## E-R diagram 
+![Backend-E-R-Diagram](https://github.com/snuhcs-course/swpp-2023-project-team-11/assets/100170301/eab71954-2341-481e-9feb-b7fc811233bf)
+
+###Backend
