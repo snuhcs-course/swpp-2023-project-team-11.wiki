@@ -3,6 +3,7 @@
 * iteration 2, iteration 3 backend updates below
 * iteration 4 roadmap docs update
 * iteration 5 E/R diagram, Class Diagram update
+* 2023 12 06: frontend class diagram update
 
 # System Design
 ## System Architecture
@@ -12,7 +13,9 @@
 ## Class Diagram
 ### Front
 
-![Frontend-Class-Diagram](https://github.com/snuhcs-course/swpp-2023-project-team-11/assets/83792264/78ad6565-0ca2-48f9-adef-e65ce06fa8d7)
+![Frontend-Class-Diagram](https://github.com/snuhcs-course/swpp-2023-project-team-11/blob/fc6e44655c95f94c8109fb4b3c3160a00fb13ce6/assets/class_no_presentation.svg)
+
+[comment]: <> (old version: https://github.com/snuhcs-course/swpp-2023-project-team-11/assets/83792264/78ad6565-0ca2-48f9-adef-e65ce06fa8d7)
 
 ### Backend
 ![Backend-Class-Diagram](https://github.com/snuhcs-course/swpp-2023-project-team-11/assets/11360982/8ced7df4-975e-40ef-a223-d08c803c7b54)
