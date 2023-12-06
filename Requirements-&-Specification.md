@@ -3,6 +3,8 @@
 - 2023 12 06: Use cases, User Story Update
 
 # Project Abstract
+![SNEK_LOGO](https://github.com/snuhcs-course/swpp-2023-project-team-11/blob/d11e3d0d9422c6d7bc97c66806e8035701f4a0a6/assets/SNEK_LOGO.png)
+
   SNEK is a language exchange platform that aims to connect users seeking for quality language exchange experiences, and also provide such quality language exchange sessions with personalized roadmaps for each user. With SNEK, users can find suitable language exchange partners according to their language proficiency, interests, hobbies, etc. Once the user finds a partner, and a match has been made, they can start the language exchange session immediately on the app through chatting. However, it has been consistently pointed out that lack of engaging conversation topics & personalized learning materials greatly hinder quality language exchange. And for this reason, SNEK provides personalized language exchange roadmap for each user and session using ML. The recommendations are based on the users' information, behaviors while using the app, and context of the chats. Based on these information, SNEK generates and offers conversation topics, small missions, suggestions & tips, aimed to help the users engage more actively in the session, in real-time while the users are chatting. After the sessions are over, the users' feedbacks are reflected on the service. 
 
 # Customer
