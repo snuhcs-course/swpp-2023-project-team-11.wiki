@@ -1,90 +1,144 @@
-### Document Revision History
-* system architecture diagram 수정
-* iteration 2, iteration 3 backend updates below
-* iteration 4 roadmap docs update
-* iteration 5 E/R diagram, Class Diagram update
-* 2023 12 06: frontend class diagram update
-
 # System Design
+
 ## System Architecture
 
-![Design_Document_architecture](https://github.com/snuhcs-course/swpp-2023-project-team-11/blob/56e339f5c9bb779250e7759e6f3b3501a2cff57b/assets/system_architecture.png)
+![System Architecture](https://github.com/snuhcs-course/swpp-2023-project-team-11/blob/56e339f5c9bb779250e7759e6f3b3501a2cff57b/assets/system_architecture.png)
+<img width="749" alt="Internal Architecture" src="https://github.com/snuhcs-course/swpp-2023-project-team-11/assets/11360982/bc0a0151-ea4e-4256-b45d-09ab6239c40f">
 
-## Class Diagram
-### Front
+## UML
 
-![Frontend-Class-Diagram](https://github.com/snuhcs-course/swpp-2023-project-team-11/blob/fc6e44655c95f94c8109fb4b3c3160a00fb13ce6/assets/class_no_presentation.svg)
+### FrontEnd
 
-[comment]: <> (old version: https://github.com/snuhcs-course/swpp-2023-project-team-11/assets/83792264/78ad6565-0ca2-48f9-adef-e65ce06fa8d7)
+Class Diagram
+
+![Frontend Class Diagram](https://github.com/snuhcs-course/swpp-2023-project-team-11/blob/fc6e44655c95f94c8109fb4b3c3160a00fb13ce6/assets/class_no_presentation.svg)
 
 ### Backend
-![Backend-Class-Diagram](https://github.com/snuhcs-course/swpp-2023-project-team-11/assets/11360982/8ced7df4-975e-40ef-a223-d08c803c7b54)
 
-## Implementation Details
-### 내부 API (Backend <-> Frontend)
-추후 OAS를 업로드 예정입니다.
+Class Diagram
 
-#### REST API
-* Request Verification: 이메일 인증 코드 요청
-* Verify Email: 이메일 인증 (회원가입 첫 단계)
-* Create User: 유저 계정 생성 (회원가입 마지막 단계)
-* Create Session: 유저 로그인 세션 생성 (로그인)
-* Delete Session: 유저 로그인 세션 삭제 (로그아웃)
-* Get User Recommendations: 추천 유저 목록 불러오기
-* Get Chattings: 채팅 목록 불러오기
-* Get Texts: 채팅내역 불러오기
+![Backend Class Diagram](https://github.com/snuhcs-course/swpp-2023-project-team-11/assets/11360982/78944d16-7842-459d-8202-dada4078958f)
 
-#### WebSocket API
-* Send Message: 메세지 송신
-* Receive Message: 메세지 수신
-* Receive Intimacy: 변경된 친밀도 값 수신
-* Receive Topic Recommendation: 새로운 추천 topic 요청
+E-R Diagram
 
-### External Api ( ex. 외부 API)
-We do not provide any external APIs.
+![Backend E-R Diagram](https://github.com/snuhcs-course/swpp-2023-project-team-11/assets/100170301/eab71954-2341-481e-9feb-b7fc811233bf)
 
-### Backend External Library
-* Use FastAPI as a Backend Framework
-* ML Framework: TBD
+# Implementation Details
 
-### Frontend External Library
-* 상태관리, 라우팅 관리 모두 get_x 사용 
-> <img width="796" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-11/assets/83792264/0e84803a-d08a-47b1-836a-333d2ca0f34a">
+## Frontend
 
-* 외부 http 소통은 Dio라는 외부 패키지 사용
-> <img width="821" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-11/assets/83792264/b17927f2-1867-4305-abc1-706e082599a5">
+In the frontend, we have embraced a layered app architecture, commonly referred to as clean architecture. This structure comprises three distinct layers:
 
-# Test Plan
+1. Presentation Layer: This layer, also known as the UI layer, is where user interactions take place. Users engage with different screens, initiating actions such as starting a chat or viewing lists of other users.
+2. Domain Layer: At the heart of the app lies the domain layer, housing abstracted models and business logic. This layer defines the essential structures and rules that govern the application's behavior.
+3. Data Layer: Serving as the data source, this layer communicates with the server to execute CRUD (Create, Read, Update, Delete) operations based on user requests. Raw data fetched from the server is then transformed and rendered into the models specified by the domain layer.
 
-우리가 설계한 알고리즘이 유저간 친밀도를 얼마나 잘 반영하는지 테스트하기 위해서 GPT4를 이용할 예정입니다.
-예시 대화내역을 GPT4에게 보여주고 GPT4가 알려주는 친밀도 점수와 우리의 친밀도 점수를 비교할 예정입니다.
+As users interact with the presentation layer, requests are seamlessly processed by the data layer, ensuring a smooth flow of information between the frontend and the server. The models defined in the domain layer act as a bridge, facilitating the transformation and presentation of data to the end user. This clean architecture fosters modularity and maintainability in our frontend implementation.
 
-# Iteration 2 - Updates
+## Backend
 
-## E-R Diagram
-### Backend(revised)
-![Backend-Class-Diagram](https://github.com/snuhcs-course/swpp-2023-project-team-11/assets/100170301/39bc93f1-17df-4399-8a40-1418fa67f64c)
-### Backend(revised_v2)
-![Backend-ER drawio](https://github.com/snuhcs-course/swpp-2023-project-team-11/assets/100170301/8533f327-da44-4593-bb9e-6b47799a633d)
-## Internal API Spec (w/o chatting domain)
+Our backend architecture, designed with a domain-driven approach,
+encompasses two distinct domains: user and chatting.
 
-보안문제로 OAS를 static site로 호스팅하지 않고 여기에 json 원본을 올렸으니 Swagger UI 등으로 보시기 바랍니다.
+In the user domain, the service is responsible for managing CRUD operations related to user accounts, including authentication processes.
 
+In the chatting domain, the service oversees CRUD operations pertaining to chatting rooms.
+Additionally, it facilitates chatting sessions through the WebSocket protocol,
+ensuring real-time communication capabilities.
 
-```json
-{"openapi":"3.1.0","info":{"title":"FastAPI","version":"0.1.0"},"paths":{"/auth/sign_in":{"post":{"tags":["auth"],"summary":"Create Session","operationId":"create_session_auth_sign_in_post","requestBody":{"content":{"application/x-www-form-urlencoded":{"schema":{"$ref":"#/components/schemas/Body_create_session_auth_sign_in_post"}}},"required":true},"responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{"$ref":"#/components/schemas/SessionResponse"}}}},"422":{"description":"Validation Error","content":{"application/json":{"schema":{"$ref":"#/components/schemas/HTTPValidationError"}}}}}}},"/auth/sign_out":{"delete":{"tags":["auth"],"summary":"Delete Session","operationId":"delete_session_auth_sign_out_delete","responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{}}}}},"security":[{"OAuth2PasswordBearer":[]}]}},"/user/email/code":{"post":{"tags":["user"],"summary":"Create Verification Code","operationId":"create_verification_code_user_email_code_post","requestBody":{"content":{"application/json":{"schema":{"$ref":"#/components/schemas/EmailRequest"}}},"required":true},"responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{}}}},"422":{"description":"Validation Error","content":{"application/json":{"schema":{"$ref":"#/components/schemas/HTTPValidationError"}}}}}}},"/user/email/verify":{"post":{"tags":["user"],"summary":"Create Email Verification","operationId":"create_email_verification_user_email_verify_post","requestBody":{"content":{"application/json":{"schema":{"$ref":"#/components/schemas/VerificationRequest"}}},"required":true},"responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{"$ref":"#/components/schemas/VerificationResponse"}}}},"422":{"description":"Validation Error","content":{"application/json":{"schema":{"$ref":"#/components/schemas/HTTPValidationError"}}}}}}},"/user/sign_up":{"post":{"tags":["user"],"summary":"Create User","operationId":"create_user_user_sign_up_post","requestBody":{"content":{"application/json":{"schema":{"$ref":"#/components/schemas/CreateUserRequest"}}},"required":true},"responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{"$ref":"#/components/schemas/SessionResponse"}}}},"422":{"description":"Validation Error","content":{"application/json":{"schema":{"$ref":"#/components/schemas/HTTPValidationError"}}}}}}},"/user/me":{"get":{"tags":["user"],"summary":"Get Me","operationId":"get_me_user_me_get","responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{"$ref":"#/components/schemas/UserResponse"}}}}},"security":[{"OAuth2PasswordBearer":[]}]}},"/user/all":{"get":{"tags":["user"],"summary":"Get All Users","operationId":"get_all_users_user_all_get","responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{"items":{"$ref":"#/components/schemas/UserResponse"},"type":"array","title":"Response Get All Users User All Get"}}}}},"security":[{"OAuth2PasswordBearer":[]}]}}},"components":{"schemas":{"Body_create_session_auth_sign_in_post":{"properties":{"grant_type":{"anyOf":[{"type":"string","pattern":"password"},{"type":"null"}],"title":"Grant Type"},"username":{"type":"string","title":"Username"},"password":{"type":"string","title":"Password"},"scope":{"type":"string","title":"Scope","default":""},"client_id":{"anyOf":[{"type":"string"},{"type":"null"}],"title":"Client Id"},"client_secret":{"anyOf":[{"type":"string"},{"type":"null"}],"title":"Client Secret"}},"type":"object","required":["username","password"],"title":"Body_create_session_auth_sign_in_post"},"CreateUserRequest":{"properties":{"email":{"type":"string","format":"email","title":"Email"},"token":{"type":"string","title":"Token"},"password":{"type":"string","title":"Password"},"profile":{"$ref":"#/components/schemas/ProfileData"},"main_language":{"type":"string","title":"Main Language"},"languages":{"items":{"type":"string"},"type":"array","title":"Languages"}},"type":"object","required":["email","token","password","profile","main_language","languages"],"title":"CreateUserRequest"},"EmailRequest":{"properties":{"email":{"type":"string","format":"email","title":"Email"}},"type":"object","required":["email"],"title":"EmailRequest"},"HTTPValidationError":{"properties":{"detail":{"items":{"$ref":"#/components/schemas/ValidationError"},"type":"array","title":"Detail"}},"type":"object","title":"HTTPValidationError"},"ProfileData":{"properties":{"name":{"type":"string","title":"Name"},"birth":{"type":"string","format":"date","title":"Birth"},"sex":{"type":"string","title":"Sex"},"major":{"type":"string","title":"Major"},"admission_year":{"type":"integer","title":"Admission Year"},"about_me":{"anyOf":[{"type":"string"},{"type":"null"}],"title":"About Me"},"mbti":{"anyOf":[{"type":"string"},{"type":"null"}],"title":"Mbti"},"nation_code":{"type":"integer","title":"Nation Code"},"foods":{"items":{"type":"string"},"type":"array","title":"Foods"},"movies":{"items":{"type":"string"},"type":"array","title":"Movies"},"hobbies":{"items":{"type":"string"},"type":"array","title":"Hobbies"},"locations":{"items":{"type":"string"},"type":"array","title":"Locations"}},"type":"object","required":["name","birth","sex","major","admission_year","about_me","mbti","nation_code","foods","movies","hobbies","locations"],"title":"ProfileData"},"SessionResponse":{"properties":{"access_token":{"type":"string","title":"Access Token"},"token_type":{"type":"string","title":"Token Type"}},"type":"object","required":["access_token","token_type"],"title":"SessionResponse"},"UserResponse":{"properties":{"name":{"type":"string","title":"Name"},"email":{"type":"string","format":"email","title":"Email"},"profile":{"$ref":"#/components/schemas/ProfileData"},"type":{"type":"string","title":"Type"},"main_language":{"type":"string","title":"Main Language"},"languages":{"items":{"type":"string"},"type":"array","title":"Languages"}},"type":"object","required":["name","email","profile","type","main_language","languages"],"title":"UserResponse"},"ValidationError":{"properties":{"loc":{"items":{"anyOf":[{"type":"string"},{"type":"integer"}]},"type":"array","title":"Location"},"msg":{"type":"string","title":"Message"},"type":{"type":"string","title":"Error Type"}},"type":"object","required":["loc","msg","type"],"title":"ValidationError"},"VerificationRequest":{"properties":{"email":{"type":"string","format":"email","title":"Email"},"code":{"type":"integer","title":"Code"}},"type":"object","required":["email","code"],"title":"VerificationRequest"},"VerificationResponse":{"properties":{"token":{"type":"string","title":"Token"}},"type":"object","required":["token"],"title":"VerificationResponse"}},"securitySchemes":{"OAuth2PasswordBearer":{"type":"oauth2","flows":{"password":{"scopes":{},"tokenUrl":"/auth/sign_in"}}}}}}
-```
+This bifurcation of functionality allows for a modular and focused approach to handling user-related operations and the intricacies of the chatting system.
 
-# Iteration 3 - Updates
+### Technical Features: Chatting
 
-## WebSocket API
+The implementation of the chatting feature is facilitated through a WebSocket-based approach.
+In particular, the `WebSocketManager` class within the chatting service plays a crucial role.
+This class is structured according to the mediator pattern,
+which shares similarities with the observer pattern.
+However, a key distinction lies in the nature of communication:
 
-### Protocol Definition
+* Mediator Pattern: In the `WebSocketManager` class, it serves as a mediator,
+allowing two-way communication. Unlike the observer pattern,
+where subscribers can only receive messages, in the mediator pattern,
+each socket possesses the capability to both send and receive messages to and from other sockets.
 
-* Session 당 Connection 1개
-  * 최초 Connection 생성 시 session key를 통한 인증
+To enhance the reliability of the chatting system and mitigate the risk of system failures, a dedicated task,
+functioning as an asynchronous version of a thread, is allocated to each socket connection. Following the authentication process,
+the task incorporates its socket into the socket manager and returns a handle.
 
-### Message 
+This handle adheres to the RAII(Resource Acquisition is Initialization) pattern,
+implemented as a Python Asynchronous Context Manager with `__aenter__` and `__aexit__` methods.
+This design ensures proper resource cleanup whenever the task concludes or encounters an abortion,
+thereby preventing dangling references to socket objects within the socket manager.
+
+### Technical Features: Roadmap
+
+Another distinctive feature is our roadmap, serving as the unique selling point that differentiates our app from other language exchange applications.
+The activation of language exchange sessions is measured using our intimacy system. Leveraging this index, we offer three-tiered conversation topic recommendations.
+The subsequent paragraphs detail the workings of our intimacy system.
+
+The 7 indicators used for intimacy measurement are as follows:
+
+* `Sentiment Analysis`: Analyzes the emotions in the most recent 20 conversation contents. CLOVA API is utilized for sentiment analysis.
+The more positive the text, the more positively it affects intimacy.
+* `Frequency`: Measures the time it takes for the most recent 20 transactions to occur.
+* `Frequency Delta`: Measures whether the frequency has increased or decreased compared to the existing frequency.
+* `Balance Rate`: Indicates the transaction ratio between the two participants in the most recent 20 transactions. The further this value deviates from 0.5, the more imbalanced the transactions are.
+* `Balance Rate Delta`: Measures whether the balance rate has increased or decreased compared to the existing balance rate.
+* `Length`: Analyzes the length of the most recent 20 conversation contents.
+* `Length Delta`: Measures whether the length has increased or decreased compared to the existing length.
+
+These indicators are combined through a weighted sum to obtain the intimacy index. The weights are set heuristically in this process.
+
+## Internal API (Backend <-> Frontend)
+
+### REST API
+
+We leverage the OpenAPI Specification (OAS) for documentation purposes.
+To maintain a clean and concise document,
+we refrain from including the complete OAS within this text. Nevertheless,
+you can readily access the full specification through our backend server.
+
+* To see raw OAS as JSON format: http://3.35.9.226:8000/openapi.json
+* To see OAS with Swagger UI: http://3.35.9.226:8000/docs
+* To see OAS as an API docs(Redoc): http://3.35.9.226:8000/redoc
+
+Below are the list of endpoints provided by the backend.
+
+* Sign In / Sign Out
+* Get / Start / Approve / Terminate Chatting
+* Get Recent Text
+* Get Topics (Topic Recommendation)
+* Create Intimacy (Chat Activation Score)
+* Send Verification Code via Email / Verify Code
+* Create User
+* Get User Profile
+* Get User Recommendations (User to start language exchange session)
+* Add / Delete User Tags
+
+Below are the list of error responses.
+
+|Status Code|msg|erroneous endpoints|
+|:-:|:-|:-|
+|400|user does not exist|non-existing user on signIn / createChatting|
+|400|wrong password|signIn|
+|400|session does not exist|invalid session key on all authenticated endpoints|
+|400|chatting does not exist|wrong chatting id on approve/terminate Chatting|
+|500|intimacy does not exist|server error: user intimacy(activation) must always exist|
+|400|{email} is not a valid email|not SNU email on createToken|
+|400|invalid email code|wrong email code on createVerification|
+|400|{email} is already in use|user exists on createVerification, createUser|
+|400|invalid email token|wrong verification token on createUser|
+|400|invalid food/movie/hobby/location/language(s)|wrong tags on createUser, add/delete Tag|
+|500|internal server error|server error|
+|502|translation|Papago API Error|
+|502|sentiment|Clova API Error|
+
+### WebSocket API
+
+* Authentication via Session Key (Login)
+* Send / Receive Message
+
+Below are the custom protocol we've defined.
 
 - Initial Message (Authentication, C -> S)
 
@@ -120,6 +174,7 @@ We do not provide any external APIs.
     {
         "type": "message",
         "body": {
+            "proxy_id": <Proxy ID>,
             "chatting_id": <Chatting ID>,
             "msg": <Message>
         }
@@ -133,6 +188,7 @@ We do not provide any external APIs.
         "type": "message",
         "body": {
             "seq_id": <Sequence ID>,
+            "proxy_id": <Proxy ID>,
             "chatting_id": <Chatting ID>,
             "sender": <User name>,
             "email": <User email>,
@@ -141,71 +197,144 @@ We do not provide any external APIs.
         }
     }
     ```
-## OAS (w/ chatting domain, w/o intimacy & topic)
 
-```json
-{"openapi":"3.1.0","info":{"title":"FastAPI","version":"0.1.0"},"paths":{"/auth/sign_in":{"post":{"tags":["auth"],"summary":"Create Session","operationId":"create_session_auth_sign_in_post","requestBody":{"content":{"application/x-www-form-urlencoded":{"schema":{"$ref":"#/components/schemas/Body_create_session_auth_sign_in_post"}}},"required":true},"responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{"$ref":"#/components/schemas/SessionResponse"}}}},"422":{"description":"Validation Error","content":{"application/json":{"schema":{"$ref":"#/components/schemas/HTTPValidationError"}}}}}}},"/auth/sign_out":{"delete":{"tags":["auth"],"summary":"Delete Session","operationId":"delete_session_auth_sign_out_delete","responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{}}}}},"security":[{"OAuth2PasswordBearer":[]}]}},"/user/email/code":{"post":{"tags":["user"],"summary":"Create Verification Code","operationId":"create_verification_code_user_email_code_post","requestBody":{"content":{"application/json":{"schema":{"$ref":"#/components/schemas/EmailRequest"}}},"required":true},"responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{}}}},"422":{"description":"Validation Error","content":{"application/json":{"schema":{"$ref":"#/components/schemas/HTTPValidationError"}}}}}}},"/user/email/verify":{"post":{"tags":["user"],"summary":"Create Email Verification","operationId":"create_email_verification_user_email_verify_post","requestBody":{"content":{"application/json":{"schema":{"$ref":"#/components/schemas/VerificationRequest"}}},"required":true},"responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{"$ref":"#/components/schemas/VerificationResponse"}}}},"422":{"description":"Validation Error","content":{"application/json":{"schema":{"$ref":"#/components/schemas/HTTPValidationError"}}}}}}},"/user/sign_up":{"post":{"tags":["user"],"summary":"Create User","operationId":"create_user_user_sign_up_post","requestBody":{"content":{"application/json":{"schema":{"$ref":"#/components/schemas/CreateUserRequest"}}},"required":true},"responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{"$ref":"#/components/schemas/SessionResponse"}}}},"422":{"description":"Validation Error","content":{"application/json":{"schema":{"$ref":"#/components/schemas/HTTPValidationError"}}}}}}},"/user/me":{"get":{"tags":["user"],"summary":"Get Me","operationId":"get_me_user_me_get","responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{"$ref":"#/components/schemas/UserResponse"}}}}},"security":[{"OAuth2PasswordBearer":[]}]}},"/user/all":{"get":{"tags":["user"],"summary":"Get All Users","operationId":"get_all_users_user_all_get","responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{"items":{"$ref":"#/components/schemas/UserResponse"},"type":"array","title":"Response Get All Users User All Get"}}}}},"security":[{"OAuth2PasswordBearer":[]}]}},"/chatting/":{"get":{"tags":["chatting"],"summary":"Get All Chattings","operationId":"get_all_chattings_chatting__get","security":[{"OAuth2PasswordBearer":[]}],"parameters":[{"name":"is_approved","in":"query","required":true,"schema":{"type":"boolean","title":"Is Approved"}}],"responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{"type":"array","items":{"$ref":"#/components/schemas/ChattingResponse"},"title":"Response Get All Chattings Chatting  Get"}}}},"422":{"description":"Validation Error","content":{"application/json":{"schema":{"$ref":"#/components/schemas/HTTPValidationError"}}}}}},"post":{"tags":["chatting"],"summary":"Create Chatting","operationId":"create_chatting_chatting__post","security":[{"OAuth2PasswordBearer":[]}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/CreateChattingRequest"}}}},"responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ChattingResponse"}}}},"422":{"description":"Validation Error","content":{"application/json":{"schema":{"$ref":"#/components/schemas/HTTPValidationError"}}}}}},"put":{"tags":["chatting"],"summary":"Update Chatting","operationId":"update_chatting_chatting__put","security":[{"OAuth2PasswordBearer":[]}],"parameters":[{"name":"chatting_id","in":"query","required":true,"schema":{"type":"integer","title":"Chatting Id"}}],"responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ChattingResponse"}}}},"422":{"description":"Validation Error","content":{"application/json":{"schema":{"$ref":"#/components/schemas/HTTPValidationError"}}}}}},"delete":{"tags":["chatting"],"summary":"Delete Chatting","operationId":"delete_chatting_chatting__delete","security":[{"OAuth2PasswordBearer":[]}],"parameters":[{"name":"chatting_id","in":"query","required":true,"schema":{"type":"integer","title":"Chatting Id"}}],"responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ChattingResponse"}}}},"422":{"description":"Validation Error","content":{"application/json":{"schema":{"$ref":"#/components/schemas/HTTPValidationError"}}}}}}},"/chatting/text":{"get":{"tags":["chatting"],"summary":"Get All Texts","operationId":"get_all_texts_chatting_text_get","security":[{"OAuth2PasswordBearer":[]}],"parameters":[{"name":"seq_id","in":"query","required":false,"schema":{"type":"integer","default":-1,"title":"Seq Id"}},{"name":"limit","in":"query","required":false,"schema":{"anyOf":[{"type":"integer"},{"type":"null"}],"title":"Limit"}},{"name":"chatting_id","in":"query","required":false,"schema":{"anyOf":[{"type":"integer"},{"type":"null"}],"title":"Chatting Id"}}],"responses":{"200":{"description":"Successful Response","content":{"application/json":{"schema":{"type":"array","items":{"$ref":"#/components/schemas/TextResponse"},"title":"Response Get All Texts Chatting Text Get"}}}},"422":{"description":"Validation Error","content":{"application/json":{"schema":{"$ref":"#/components/schemas/HTTPValidationError"}}}}}}}},"components":{"schemas":{"Body_create_session_auth_sign_in_post":{"properties":{"grant_type":{"anyOf":[{"type":"string","pattern":"password"},{"type":"null"}],"title":"Grant Type"},"username":{"type":"string","title":"Username"},"password":{"type":"string","title":"Password"},"scope":{"type":"string","title":"Scope","default":""},"client_id":{"anyOf":[{"type":"string"},{"type":"null"}],"title":"Client Id"},"client_secret":{"anyOf":[{"type":"string"},{"type":"null"}],"title":"Client Secret"}},"type":"object","required":["username","password"],"title":"Body_create_session_auth_sign_in_post"},"ChattingResponse":{"properties":{"chatting_id":{"type":"integer","title":"Chatting Id"},"initiator":{"$ref":"#/components/schemas/UserResponse"},"responder":{"$ref":"#/components/schemas/UserResponse"},"is_approved":{"type":"boolean","title":"Is Approved"},"is_terminated":{"type":"boolean","title":"Is Terminated"},"created_at":{"type":"string","format":"date-time","title":"Created At"}},"type":"object","required":["chatting_id","initiator","responder","is_approved","is_terminated","created_at"],"title":"ChattingResponse"},"CreateChattingRequest":{"properties":{"counterpart":{"type":"string","title":"Counterpart"}},"type":"object","required":["counterpart"],"title":"CreateChattingRequest"},"CreateUserRequest":{"properties":{"email":{"type":"string","format":"email","title":"Email"},"token":{"type":"string","title":"Token"},"password":{"type":"string","title":"Password"},"profile":{"$ref":"#/components/schemas/ProfileData"},"main_language":{"type":"string","title":"Main Language"},"languages":{"items":{"type":"string"},"type":"array","title":"Languages"}},"type":"object","required":["email","token","password","profile","main_language","languages"],"title":"CreateUserRequest"},"EmailRequest":{"properties":{"email":{"type":"string","format":"email","title":"Email"}},"type":"object","required":["email"],"title":"EmailRequest"},"HTTPValidationError":{"properties":{"detail":{"items":{"$ref":"#/components/schemas/ValidationError"},"type":"array","title":"Detail"}},"type":"object","title":"HTTPValidationError"},"ProfileData":{"properties":{"name":{"type":"string","title":"Name"},"birth":{"type":"string","format":"date","title":"Birth"},"sex":{"type":"string","title":"Sex"},"major":{"type":"string","title":"Major"},"admission_year":{"type":"integer","title":"Admission Year"},"about_me":{"anyOf":[{"type":"string"},{"type":"null"}],"title":"About Me"},"mbti":{"anyOf":[{"type":"string"},{"type":"null"}],"title":"Mbti"},"nation_code":{"type":"integer","title":"Nation Code"},"foods":{"items":{"type":"string"},"type":"array","title":"Foods"},"movies":{"items":{"type":"string"},"type":"array","title":"Movies"},"hobbies":{"items":{"type":"string"},"type":"array","title":"Hobbies"},"locations":{"items":{"type":"string"},"type":"array","title":"Locations"}},"type":"object","required":["name","birth","sex","major","admission_year","nation_code","foods","movies","hobbies","locations"],"title":"ProfileData"},"SessionResponse":{"properties":{"access_token":{"type":"string","title":"Access Token"},"token_type":{"type":"string","title":"Token Type"}},"type":"object","required":["access_token","token_type"],"title":"SessionResponse"},"TextResponse":{"properties":{"seq_id":{"type":"integer","title":"Seq Id"},"chatting_id":{"type":"integer","title":"Chatting Id"},"sender":{"type":"string","title":"Sender"},"email":{"type":"string","title":"Email"},"msg":{"type":"string","title":"Msg"},"timestamp":{"type":"string","format":"date-time","title":"Timestamp"}},"type":"object","required":["seq_id","chatting_id","sender","email","msg","timestamp"],"title":"TextResponse"},"UserResponse":{"properties":{"name":{"type":"string","title":"Name"},"email":{"type":"string","format":"email","title":"Email"},"profile":{"$ref":"#/components/schemas/ProfileData"},"type":{"type":"string","title":"Type"},"main_language":{"type":"string","title":"Main Language"},"languages":{"items":{"type":"string"},"type":"array","title":"Languages"}},"type":"object","required":["name","email","profile","type","main_language","languages"],"title":"UserResponse"},"ValidationError":{"properties":{"loc":{"items":{"anyOf":[{"type":"string"},{"type":"integer"}]},"type":"array","title":"Location"},"msg":{"type":"string","title":"Message"},"type":{"type":"string","title":"Error Type"}},"type":"object","required":["loc","msg","type"],"title":"ValidationError"},"VerificationRequest":{"properties":{"email":{"type":"string","format":"email","title":"Email"},"code":{"type":"integer","title":"Code"}},"type":"object","required":["email","code"],"title":"VerificationRequest"},"VerificationResponse":{"properties":{"token":{"type":"string","title":"Token"}},"type":"object","required":["token"],"title":"VerificationResponse"}},"securitySchemes":{"OAuth2PasswordBearer":{"type":"oauth2","flows":{"password":{"scopes":{},"tokenUrl":"/auth/sign_in"}}}}}}
-```
+## External API (Backend <-> External Services)
 
-# Iteration 4 - Updates
+* **`Papago`** API - Chatting Translation for Analysis Purpose
+* **`Clova`** API - Sentimental Analysis on Chatting
 
-## Error Responses
+### Backend External Library
 
-|Status Code|msg|description|
-|:-:|:-|:-|
-|400|user does not exist|signIn시 user 존재 X / createChatting시 counterpart user 존재 X|
-|400|wrong password|signIn시 password 틀림|
-|400|session does not exist|authenticated endpoint들에서 session key가 invalid|
-|400|chatting does not exist|approve/terminate Chatting에서 chatting id 잘못됨|
-|500|intimacy does not exist|createTopic시 user intimacy값이 원래 존재해야 하는데 존재하지 않는 경우(서버 에러)|
-|400|{email} is not a valid email|createToken시 SNU email이 아닌 경우|
-|400|invalid email code|createVerification시 email 인증 코드 틀림|
-|400|{email} is already in use|createVerification, createUser시 이미 해당 이메일로 회원가입한 유저가 존재|
-|400|invalid email token|createUser시 email 인증 토큰 틀림|
-|400|invalid food/movie/hobby/location/language(s)|createUser, updateUserTag시 존재하지 않는 음식/영화/취미/장소/언어|
-|500|internal server error|서버 에러|
-|502|translation|파파고 API 에러|
-|502|sentiment|클로바 API 에러|
+* **`FastAPI`** as Web Application Framework
+* **`SQLAlchemy`** as ORM (w/ psycopg2, asyncpg to connect to PostgreSQL)
+* **`Alembic`** as Migration Tool
+
+### Frontend External Library
+
+* **`GetX`** for both state management & routing
+> <img width="796" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-11/assets/83792264/0e84803a-d08a-47b1-836a-333d2ca0f34a">
+
+* **`Dio`** as HTTP client
+> <img width="821" alt="image" src="https://github.com/snuhcs-course/swpp-2023-project-team-11/assets/83792264/b17927f2-1867-4305-abc1-706e082599a5">
+
+# Testing
+
+## Unit Test 
+
+The majority of SNEK's business logic is centralized on the backend.
+Consequently, our unit testing focuses exclusively on the backend.
+We strictly follow Test-Driven Development (TDD) principles,
+and our backend is constructed with a domain-driven approach.
+Each domain comprises two distinct layers:
+
+1. Router Layer
+2. Dependency Layer & Service Layer (including repository) at the same level
+
+Our testing strategy involves conducting unit tests for layers other than the router layer.
+The testing of the router layer falls under the scope of integration testing,
+and as such, we concentrate our testing efforts on the remaining layers.
+
+### Test Coverage
+
+<img width="426" alt="Unit Test Coverage" src="https://github.com/snuhcs-course/swpp-2023-project-team-11/assets/11360982/731b2b3c-ded3-4285-b196-f7c4339bd68d">
+
+## Integration Test
+
+We perform integration tests on our application to validate the functionality of the **Login Flow**, **Chatting Flow**, and **Roadmap Flow** in sequential order.
+
+For both production and integration test purposes,
+we have developed a deployment script that orchestrates the setup of the backend environment on the host machine.
+The script adheres to the following steps:
+
+1. Initialize PostgreSQL Docker Image (skipping this step if using native PostgreSQL).
+2. Execute Migrations via Docker Image.
+3. Run Backend Docker Image.
+4. Create a dummy user specifically for testing purposes (applies only to Integration Tests).
+5. Establish chatting and intimacy data (applies only to Integration Tests).
+
+### Test Result
+
+<img width="2132" alt="Integration Test Result" src="https://github.com/snuhcs-course/swpp-2023-project-team-11/assets/11360982/ad50acd7-0d65-4d10-b659-90ac0ef5c1d4">
+
+## User Test
+
+We conducted a User Test based on the following questions:
+
+1. Is the UI user-friendly?
+2. Is the topic recommendation useful?
+3. Is the chat delay minimal?
+4. Is it handled well when messages fail to send?
+5. How effective is the overall app?
+
+Participants in the user test rated each question on a scale of 1 to 5. A total of 14 participants took part, and the average score from the test results was 4.36.
+
+Here are some comments left by the participants:
+
+* The design and quality are decent. It is anticipated that not only topic recommendations but also sentence recommendations would be helpful to users.  
+(디자인, 퀄리티가 준수하다. 주제 추천이 아닌 문장 추천 기능도 유저들에게 도움이 될 것으로 예상된다.)
+* It would be more convenient if there were back and profile picture features.  
+(뒤로가기 기능과 프로필 사진 기능이 있었으면 더욱 편리할 것 같다.)
+* Overall, it's well-rounded. It serves its original purpose of language exchange well.  
+(전체적으로 완성도있다. 언어교환이라는 본래 목적에 충실하게 사용할 수 있는 어플이다.)
+* Considering it's created by an undergraduate, it's not bad. The conversations seem to get deeper when the conversation activity is high, even though the topics are heavy.  
+(학부생이 만든 것 치고는 나쁘지 않다. 대화 활성도가 높을 때 주제가 무거워서 더 깊은 대화가 가능해보인다.)
+* It seems to have all the necessary features. It would be better if profile editing were more intuitive.  
+(필요한 기능은 전부 있는 것 같다. 프로필 수정이 조금 더 직관적이면 좋겠다.)
+* It would be nice to have a friend adding feature to manage followings like Instagram.  
+(친구 추가기능을 해서 인스타그램처럼 팔로잉 관리를 할 수 있었으면 좋겠다.)
+* The conversation activity showed a tendency to rise a bit quickly during the test, but overall, it's excellent.  
+(대화 활성도?가 테스트 할 때는 조금 빨리 오르는 경향이 있었지만 전체적으로 훌륭하다.)
+* The UI was clean and easy to use. Personally, it's not useful for me as I am in the United States.  
+(UI가 깔끔해서 보기가 편했다. 나는 미국에 있어서 효용이 없다.)
+* It looks a bit lacking, but it seems sufficient.  
+(조금 부족해보이긴 하지만 충분해 보인다.)
+* It was a bit inconvenient that the app shuts down when using the back button. If a similar app existed in the past, I might have used it frequently.  
+(뒤로가기를 하면 앱이 꺼지는 게 조금 불편했다. 비슷한 앱이 옛날에도 있었으면 자주 사용했을 것 같다.)
+* The clean UI made it easy to use.  
+(UI가 깔끔해서 사용하기 편리했다.)
+* It's a bit difficult to distinguish people if the profile picture and nickname are the same, but it's not necessary for the purpose of language exchange.  
+(프로필 사진이랑 닉네임이 같아버리면 사람을 구분하기가 조금 어렵지만 언어교환이라는 목적에서는 꼭 필요하지 않아서 괜찮았다.)
+* The app looks beautiful and has excellent usability. However, it would be better if the topic recommendation reflected my conversation content more. Still, it's fascinating how it recommends based on familiarity.  
+(앱이 이쁘고 사용성이 뛰어난 것 같기는 하다. 그러나 주제추천이 좀 더 내 대화내용을 반영했으면 좋겠다. 그래도 친밀도 기반해서 이래 추천하는건 신기하긴 하다. 역시 인공지능인가 싶다.)
+* The conversation recommendation feature is very convenient! However, it would be nice if tapping the profile picture in the chat would show that person's profile. Being able to check the information of the person shown at the beginning of the chat at any time would make the conversation smoother.  
+(대화 추천 기능은 너무 편함! 근데 채팅에서 프로필사진 누르면 그사람 프로필 떴으면 좋겠음. 채팅 시작할때 보였던 그 사람의 정보를 언제든지 확인할 수 있으면 좀 더 대화를 스무스하게 할 수 있지 않을까싶음)
+
+Test Result sheet: https://docs.google.com/spreadsheets/d/1KmZdqh9V5ar2xVr5Kvryxn4epJqobBaJ/edit#gid=1797654749
+
+# References
 
 ## Roadmap Implementation & Reference
-### 목적
-언어 교환이 성공적으로 이루어지기 위해서는 적절한 주제 선정이 필수적이다. 이정이(2010)는 언어 교환에서 활동 주제가 적절히 주어지고 편안한 상태에서 의사 소통을 한다면 학습 증진을 기대할 수 있다고 하였다. 즉, 대화를 원활히 이어나가지 못하는 상황은 성공적인 언어 교환 경험을 저해하는 요소이므로, 유저들의 최근 대화 목록을 분석하여 적절한 주제를 추천해주는 기능이 매우 유용할 것이라고 생각하게 되었다. 본 어플리케이션에서는 수백 개의 다양한 대화 주제들을 확보한 뒤, 대화 주제의 내용에 따라 상대방과 많이 친할 때, 조금 친할 때, 친하지 않을 때의 세 경우로 나누었다. 어플리케이션에서는 유저의 최근 대화 목록을 분석하여, 대화 참여자들이 대화를 얼마나 활발하게 하는지에 따라 대화 주제를 추천해 준다.
 
-### 친밀도 지표 설명
-대화 주제 추천에 "친밀도"라는 지표가 사용된다. 친밀도는 유저들의 최근 20여 개의 채팅을 분석하여 유저들이 성공적으로 언어 교환을 수행하고 있는지를 측정하는 지표이다. 친밀도는 0~100 사이의 점수로 표시되며, 기본값은 36.5이다. 일정 주기마다 친밀도는 업데이트되며, 유저가 대화 주제 추천을 원할 때 그 시점의 친밀도를 기반으로 대화 주제를 추천받게 된다.
-여기서의 친밀도는 일상 생활에서 사용하는 의미와는 조금 차이가 있다. 친밀도는 단순히 두 사용자 간의 친밀감을 나타내는 지표 이상으로, 두 사람의 언어 교환이 바람직하게 이루어지고 있는지를 나타내는 지표이다. 따라서 친밀도가 낮을 때 추천되는 대화 주제는 단순히 친하지 않을 때 추천하는 대화 주제라기보다는 대화가 원활히 이루어지지 않을 때 말하기 좋은 대화 주제라는 의미이다. 반대로 친밀도가 높을 때 추천되는 대화 주제는 좀 더 진지하고 심오한 대화를 할 수 있는 대화 주제이다.
+### Purpose
 
-### 친밀도 구현 설명
-친밀도 측정에 사용하는 7가지 지표는 다음과 같다.
+For successful language exchange, selecting appropriate topics is crucial.
+Jeong (2010) suggests that providing suitable activity topics and engaging in communication in a comfortable environment can enhance the learning experience in language exchange. Therefore, situations where conversations cannot smoothly continue act as hindrances to a successful language exchange. Analyzing users' recent conversation history, we recognized the value of a feature that recommends suitable topics. In this application, we have curated a diverse set of hundreds of conversation topics. These topics are categorized into three levels based on the degree of an activation of the conversation. The application analyzes the user's recent conversation history and recommends conversation topics based on how actively the participants have been engaging in conversations.
 
-- Sentiment Analysis: 최근 20개 대화 내용의 감정을 분석한다. 감정 분석에는 CLOVA API를 이용한다. 텍스트가 긍정적일수록 친밀도에 긍정적인 영향을 미친다.
-- Frequency: 최근 20개 트랜잭션이 발생하는 데 걸린 시간을 측정한다.
-- Frequency Delta: 기존 Frequency에 비해 Frequency가 증가했는지 감소했는지를 측정한다.
-- Balance Rate: 최근 20개 트랜잭션 중 두 참여자의 트랜잭션 비율을 나타낸다. 이 수치가 0.5에서 벗어날수록 트랜잭션이 불균형함을 의미한다.
-- Balance Rate Delta: 기존 Balance Rate에 비해 Balance Rate이 증가했는지 감소했는지를 측정한다.
-- Length: 최근 20개의 대화 내용의 길이를 분석한다.
-- Length Delta: 기존 Length에 비해 Length가 증가했는지 감소했는지를 측정한다.
+### "Intimacy" Parameter
 
-위의 지표들을 가중합하여 친밀도 지표를 구한다. 이 때 가중치는 Heuristic하게 설정하였다.
+It's important to note that the term "intimacy" in this context differs slightly from its everyday usage. In this context, intimacy serves as an indicator not only of the level of familiarity between two users but more importantly, as a gauge of whether the language exchange between them is progressing favorably. Therefore, when the intimacy score is low, the recommended conversation topics are not merely for less familiar situations but rather for moments when conversations may not be flowing smoothly. Conversely, when the intimacy score is high, the recommended conversation topics are geared towards more serious and profound discussions.
 
-### 친밀도 지표 선정 이유
+In the measurement of intimacy, we consider four key elements as core factors:
+"Sentiment Analysis," "Frequency," "Balance," and "Length."
 
-친밀도 측정에는 "Sentiment Analysis", "Frequency", "Balance", "Length"의 4가지를 핵심 요소로서 상정하였다.
+### Sentiment Analysis
 
-#### Sentiment Analysis
-감정 분석 결과를 친밀도 측정에 사용하는 이유는 언어 교환에 참여하는 두 유저는 처음 만나 관계를 새롭게 형성하고 있는 단계이기 때문이다. 레어돈(1987)은 의사소통을 관계 국면에 따라 여섯 가지 유형으로 분류하였다. 그 중 "아는 사이" 관계 유형은 친구나 친밀한 사이가 아닌, 주로 관계 형성 및 유지를 목적으로 하는 대화가 주가 된다. 이 단계에서는 심각하거나 진지한 주제를 피하고, 주제에 대한 자신의 비판적인 견해를 드러나지 않는 경우가 많기 때문에 상대방과의 깊은 신뢰를 바탕으로 대화를 나누는 단계의 의사소통과 구별된다.
-언어 교환 상황에 적용해 본다면, 낯선 외국인과 대화를 해야 하는 언어교환의 경우 더더욱 심각한 대화 주제보다는 가벼운 대화 주제로 대화를 나눌 것이며, 대화에서 상대에게 호의적인 반응을 표출할 것으로 예상할 수 있다. 따라서 대화 내용을 감정분석했을 때 긍정인 경우가 부정인 경우보다 언어 교환이 원활하게 이루어지고 있다고 판단할 수 있다.
+The reason for utilizing sentiment analysis results in intimacy measurement is rooted in the fact that two users engaging in language exchange are in the initial stages of forming a new relationship. According to Reddon (1987), communication can be classified into six types based on relational contexts. The "acquaintance" relationship type primarily involves conversations focused on forming and maintaining relationships, rather than those between friends or close acquaintances. At this stage, serious or profound topics are often avoided, and individuals may refrain from expressing critical opinions on subjects. This phase of communication is distinct from deeper trust-based conversations.
 
-#### Frequency, Balance
-Frequency와 Balance는 대화가 원활히 이루어지고 있는지를 판단하는 데 사용하는 대표적인 지표이다. 이 두 지표는 대화의 의미를 생각해 본다면 직관적인 지표라고 할 수 있다. 대화란 상대방과의 상호 작용이며, 양방향적인 소통이 바람직하기 때문이다. 선행 연구에서는 Emma(2023)은 대화에서 신속한 응답이 느린 응답보다 Social Connection에 긍정적인 영향을 미쳤으며, 특히 친구보다 낯선 사람과 대화할 때 신속한 응답의 경향이 두드러진다고 밝혔다. 또한 A.See(2019)는 NLP 모델에서 좋은 대화를 위한 메트릭을 정의할 때 대화의 밸런스를 고려하였다. 좋은 대화에서는 대화 참여자 간의 균형이 중요하며, 이에는 발화의 균형 또한 포함된다.
+Applying this to language exchange situations, when conversing with a foreigner in an exchange scenario, one is more likely to engage in light-hearted topics rather than serious discussions. Positive reactions from the conversation partner can be anticipated, as individuals tend to avoid serious or critical topics. Therefore, when sentiment analysis indicates a positive tone, it can be inferred that language exchange is progressing more smoothly than in cases where a negative sentiment is detected.
 
+### Frequency, Balance
 
-#### Length
-텍스트의 길이는 언어 교환이라는 특성을 반영하여 새롭게 추가한 지표이다. 일반적인 친구 사이의 채팅이라면 친밀도와 텍스트의 길이가 큰 상관관계가 없을 가능성이 높지만, 언어교환의 경우 본질적인 목적이 언어를 학습하는 데 있으므로 유저의 문장이 대부분 완결된 문장인 경우가 많다. 만약 지나치게 짧은 문장의 빈도가 높은 경우, 언어 교환이 바람직하게 이루어지지 않고 있다고 판단할 수 있다.
-우리나라 연인 65,575명의 카카오톡 대화 내역을 분석한 결과, 연애 기간에 관계 없이 메시지 1개의 평균 길이는 20자 내외였다. 자신의 일상을 공유하고 표현하는 연인 사이와 유사하게, 언어교환을 하는 사용자들도 보다 완결된 문장으로 대화에 참여할 가능성이 높다는 점에서 텍스트의 길이를 새로운 지표로 사용하게 되었다.
+Frequency and Balance are prominent metrics used to assess whether a conversation is progressing smoothly. These two indicators can be considered intuitive measures when contemplating the meaning of a conversation. Since a conversation involves interaction with the other party, and bidirectional communication is desirable, Frequency and Balance serve as meaningful metrics. In previous research, Emma (2023) found that in conversations, quick responses had a positive impact on social connection compared to delayed responses. This tendency was particularly pronounced when conversing with strangers rather than friends. Additionally, A. See (2019) considered balance in conversations when defining metrics for a good conversation in NLP models. In a successful conversation, maintaining balance among participants is crucial, and this includes a balance in contributions from each participant.
 
+### Length
+
+The length of text is a newly introduced metric that reflects the nature of language exchange. In typical chats between friends, there may not be a significant correlation between intimacy and the length of text. However, in the context of language exchange, where the fundamental purpose is language learning, users often construct mostly complete sentences. If there is a high frequency of excessively short sentences, it can be inferred that the language exchange is not progressing optimally.
+
+Analyzing KakaoTalk conversation records of 65,575 couples in South Korea revealed that, regardless of the stage of the relationship, the average length of one message was around 20 characters. Similar to couples who share their daily lives and express themselves, users engaged in language exchange are likely to participate in conversations with more complete sentences. This observation led to the inclusion of text length as a new metric.
 
 ### Reference
+
 - [김기웅, 애인이 이렇게 카톡하면 꼭 한 번 따져보세요](https://scienceoflove.co.kr/%EC%97%B0%EC%95%A0/%EC%B9%B4%ED%86%A1%EC%9C%BC%EB%A1%9C-%EB%B3%B4%EB%8A%94-%EC%97%B0%EC%95%A0/%EC%95%A0%EC%9D%B8%EC%9D%B4-%EC%9D%B4%EB%A0%87%EA%B2%8C-%EC%B9%B4%ED%86%A1%ED%95%98%EB%A9%B4-%EA%BC%AD-%ED%95%9C-%EB%B2%88-%EB%94%B0%EC%A0%B8%EB%B3%B4%EC%84%B8%EC%9A%94/)
 - 이정이, 2010, Role of Dyadic Language Proficiency: Qualitative Analysis of Korean Language Learners’ Conversations with Their Conversation Partners
 - 정민주, 2007, 첫 대면에서의 화제 선택과 대화 전개에 관한 연구-남녀 대학생을 중심으로
@@ -215,19 +344,6 @@ Frequency와 Balance는 대화가 원활히 이루어지고 있는지를 판단�
 - Erin Walsh, Jay K Brinker. Short and Sweet? Length and Informative Content of Open-Ended Responses Using SMS as a Research Mode. Journal of Computer Mediated Communication:{publisher},2016
 - Avi Rosenfeld, Sigel Sina, David Warne. WhatsApp Usage Patterns and Prediction Models, Figure 6. 
 
-# Iteration 5 - updates
+# UAT Feedback
 
-## E-R diagram
-
-### Backend
-
-![Backend-E-R-Diagram](https://github.com/snuhcs-course/swpp-2023-project-team-11/assets/100170301/eab71954-2341-481e-9feb-b7fc811233bf)
-
-## Class diagram
-
-### Backend
-
-<img width="821" alt="Backend Class diagram1" src="https://github.com/snuhcs-course/swpp-2023-project-team-11/assets/75728717/e95066ff-aecf-4634-8b16-bdbc7acb6da0">
-<img width="761" alt="Backend Class diagram2" src="https://github.com/snuhcs-course/swpp-2023-project-team-11/assets/75728717/3069fbc9-1d9b-46f1-a3b6-ae12390f13d5">
-<img width="587" alt="Backend Class diagram3" src="https://github.com/snuhcs-course/swpp-2023-project-team-11/assets/75728717/004b7a29-4cf4-4be2-8cee-c4a266d8f383">
-
+As a result of the UAT, a minor issue was identified where, after a user attempting to register successfully authenticated the email verification code, an attempt with an incorrect code resulted in duplicated authentication result messages appearing alongside the previous ones. Therefore, we have made a modification to replace the message with "Email already verified" when attempting additional verification after a successful authentication.
